@@ -1268,6 +1268,11 @@ body.page-projects .project-card .project-summary{max-width:390px}
 .client-logo.signature-logo>span:last-child{font:600 12px var(--mono);letter-spacing:.12em}
 .client-logo.zostel-logo>span{font:800 31px Arial,sans-serif;letter-spacing:-.09em}
 .client-logo.ziro-logo>span{font:800 25px Arial,sans-serif;letter-spacing:.16em}
+.client-logo img.brand-logo{width:auto;max-width:100%;height:auto;max-height:46px;object-fit:contain;display:block}
+.client-logo.toyota-logo img.brand-logo{max-height:50px}
+.client-logo.bud-logo img.brand-logo{max-height:46px;max-width:144px}
+.client-logo.zostel-logo img.brand-logo{max-height:30px;max-width:140px}
+.client-logo.ziro-logo img.brand-logo{max-height:48px;max-width:128px}
 .studio-clients{background:#f4f5f1}
 .studio-clients .client-heading{display:flex;justify-content:space-between;gap:30px;align-items:start;margin-bottom:28px}
 .studio-clients .client-heading p{max-width:430px;margin:0;color:#606a62;font-size:14px;line-height:1.7}
