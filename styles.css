@@ -1080,8 +1080,11 @@ body{background:#fff}
   color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.5);
   font:9px var(--mono);letter-spacing:.16em;
 }
-.home-selected-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
-.home-selected-grid .work-image{height:auto;aspect-ratio:1.42/1;overflow:hidden}
+.home-selected-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:28px}
+.home-selected-grid .work-card:nth-child(even){margin-top:0}
+.home-selected-grid .work-card .work-image,
+.home-selected-grid .work-card:first-child .work-image,
+.home-selected-grid .work-card:nth-child(even) .work-image{height:auto;aspect-ratio:1.42/1;overflow:hidden}
 .home-selected-grid .work-image img{width:100%;height:100%;object-fit:cover;display:block}
 .home-selected-grid .work-info{min-height:92px}
 @media(max-width:760px){
@@ -1663,8 +1666,13 @@ body.nav-open{overflow:hidden}
 .eyebrow{color:var(--accent)}
 .page-title em,.hero h1 em,.section-heading em,.cta h2 em,.manifesto h2 em{color:var(--accent)}
 .footer{background:var(--ink);color:var(--white)}
+.footer .footer-mark,.footer .wordmark{color:var(--white)}
+.footer .footer-mark:hover,.footer .wordmark:hover{color:var(--accent)}
 .cta{background:var(--accent);color:var(--white)}
 .cta h2 em{color:var(--ink)}
+.cta .text-link{color:var(--white);border-color:var(--white)}
+.cta .text-link b{color:currentColor}
+.cta .text-link:hover,.cta .text-link:focus-visible{color:var(--ink);border-color:var(--ink)}
 .filter-btn.active,.filter-btn:hover{background:var(--ink);color:var(--white)}
 .project-status.upcoming{color:var(--accent)}
 .client-name-list span{color:var(--ink)}
