@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900">
+<rect width="1200" height="900" fill="#f4f2ec"/>
+<g fill="none" stroke="#202020" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M90 690 L90 350 L360 170 L630 350 L630 690 Z"/>
+<path d="M145 690 V390 L360 245 L575 390 V690"/>
+<path d="M250 690 V475 Q360 370 470 475 V690"/>
+<path d="M700 690 L700 270 L1030 270 L1030 690"/>
+<path d="M750 690 V330 H980 V690"/>
+<path d="M810 330 V690 M920 330 V690"/>
+<path d="M70 720 Q350 690 650 720 T1110 720"/>
+<path d="M140 160 Q250 80 390 125 T660 115"/>
+<path d="M700 170 Q840 85 1060 150"/>
+<path d="M180 780 l80 -28 65 28 85 -25 80 25 90 -20"/>
+<path d="M760 780 l65 -25 65 25 65 -25 75 25"/>
+<circle cx="360" cy="435" r="18"/><path d="M360 453 V530 M330 490 H390"/>
+<path d="M55 810 C230 790 400 825 580 805 S940 790 1145 815"/>
+</g><g fill="#d92f2f" font-family="Arial,sans-serif" font-size="22" letter-spacing="5"><text x="90" y="80">DRAWING / THINKING / MAKING</text></g>
+</svg>
