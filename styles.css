@@ -798,7 +798,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 }
 
 /* Interactive editorial galleries */
-.home-carousel{position:relative;overflow:hidden;background:#d8d3c8}.carousel-track{height:100%;position:relative}
+.home-carousel{position:relative;overflow:hidden;background:#d8d3c8}.carousel-track{position:absolute;inset:0;width:100%;height:100%}
 .carousel-slide{position:absolute;inset:0;margin:0;opacity:0;visibility:hidden;transition:opacity .55s ease,visibility .55s}
 .carousel-slide.is-active{opacity:1;visibility:visible}.carousel-slide img{width:100%;height:100%;object-fit:cover;object-position:center}
 .carousel-controls{position:absolute;left:18px;right:18px;bottom:18px;display:flex;align-items:center;gap:14px;z-index:2}
@@ -1406,8 +1406,15 @@ body.page-projects main .project-grid > .project-card.featured-wide {
 }
 body.page-projects main .project-grid > .project-card::before {
   position: static !important;
-  display: block !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  align-self: flex-start !important;
+  width: auto !important;
+  height: auto !important;
+  padding: 7px 12px !important;
   margin: 0 0 10px !important;
+  text-align: left !important;
 }
 body.page-projects main .project-grid > .project-card .work-image,
 body.page-projects main .project-grid > .project-card.featured-wide .work-image {
@@ -1605,8 +1612,8 @@ body.nav-open{overflow:hidden}
   --mono:"DM Mono","SFMono-Regular",Consolas,monospace;
   --sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
 }
-html{scroll-padding-top:24px}
-body{background:var(--paper);color:var(--ink);overflow-x:hidden}
+html{scroll-padding-top:24px;max-width:100%;overflow-x:clip}
+body{background:var(--paper);color:var(--ink);max-width:100%;overflow-x:clip}
 img{max-width:100%}
 .announcement{background:var(--ink);color:var(--white)}
 .site-header{
@@ -1718,17 +1725,25 @@ body.nav-open{overflow:hidden}
   .page-intro{font-size:14px;line-height:1.75}
   .hero-grid,.atlas-main,.projects-hero,.split-layout,.services,.manifesto,.contact-grid{grid-template-columns:1fr!important}
   .hero-atlas{margin:0 5vw}
-  .atlas-copy{padding:28px 0 24px}
+  .atlas-copy{min-height:0;padding:24px 20px}
+  .atlas-main{padding:32px 0 28px}
   .atlas-main h1{font-size:clamp(55px,15vw,82px)}
-  .atlas-visual{height:auto;min-height:0;aspect-ratio:4/5}
+  .atlas-visual{width:100%;height:auto;min-height:0;aspect-ratio:4/5}
   .atlas-visual img{height:100%;object-fit:cover}
   .atlas-side-note{display:none}
   .home-after-hero{padding-inline:6vw}
-  .interior-feature{grid-template-columns:1fr!important}
-  .interior-feature-image{min-height:0;aspect-ratio:4/3}
-  .work-grid,.project-grid,.featured-project-grid,.team-grid{grid-template-columns:1fr!important}
+  .interior-feature{grid-template-columns:minmax(0,1fr)!important;gap:24px;padding:48px 6vw;max-width:100%;overflow:hidden}
+  .interior-feature-image{width:100%!important;max-width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:4/3}
+  .interior-feature-copy{padding:0}
+  .work-grid,.project-grid,.featured-project-grid,.team-grid{grid-template-columns:minmax(0,1fr)!important}
   .work-card:nth-child(even){margin-top:0}
-  .work-image,.work-card:nth-child(even) .work-image{height:auto;aspect-ratio:4/3}
+  .work-image,.work-card:nth-child(even) .work-image,
+  .home-selected-grid .work-card .work-image,
+  .home-selected-grid .work-card:first-child .work-image,
+  .home-selected-grid .work-card:nth-child(even) .work-image{width:100%;height:auto;aspect-ratio:4/3}
+  .home-selected-grid .work-info{min-height:0}
+  .collab-feature{grid-template-columns:minmax(0,1fr)!important;padding:42px 6vw 56px;gap:24px}
+  .collab-image{width:100%;height:auto;aspect-ratio:4/3}
   .project-card .work-image{height:auto!important;aspect-ratio:4/3!important}
   .project-card .work-image img{width:100%;height:100%;object-fit:cover}
   .filter-bar{overflow-x:auto;flex-wrap:nowrap;padding-bottom:10px}
