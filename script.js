@@ -14,10 +14,12 @@
  filters.forEach(btn=>btn.addEventListener('click',()=>{filters.forEach(b=>b.classList.remove('active'));btn.classList.add('active');const f=btn.dataset.filter;cards.forEach(c=>c.classList.toggle('hidden',f!=='all'&&(c.dataset.filter||'').toLowerCase()!==f.toLowerCase()))}));
  const modal=$('.project-detail');
  if(modal){
+  const panel=$('.detail-panel',modal),detailGallery=$('.detail-gallery',modal),detailCopy=$('.detail-copy',modal),detailArticle=$('.detail-article',modal);
   const image=$('.detail-media-image',modal),video=$('.detail-media-video',modal),insta=$('.detail-media-instagram',modal);
   const prev=$('.detail-prev',modal),next=$('.detail-next',modal),count=$('.detail-count',modal);
   const lightbox=$('.media-lightbox'),lightboxImage=$('.lightbox-image',lightbox),lightboxVideo=$('.lightbox-video',lightbox),lightboxInsta=$('.lightbox-instagram',lightbox);
-  let gallery=[],active=0;
+  const lightboxControls=$('.lightbox-controls',lightbox),lightboxPrev=$('.lightbox-prev',lightbox),lightboxNext=$('.lightbox-next',lightbox),lightboxCount=$('.lightbox-count',lightbox),lightboxCaption=$('.lightbox-caption',lightbox);
+  let gallery=[],captions=[],active=0;
   const stopVideo=el=>{if(el){el.pause();el.removeAttribute('src');el.load()}};
   const clearFrame=el=>{if(el){el.hidden=true;el.removeAttribute('src')}};
   const kind=item=>item.startsWith('video:')?'video':item.startsWith('instagram:')?'instagram':'image';
@@ -37,25 +39,53 @@
   const closeLightbox=()=>{
    lightbox.classList.remove('open');lightbox.setAttribute('aria-hidden','true');
    stopVideo(lightboxVideo);lightboxImage.hidden=true;clearFrame(lightboxInsta);
+   if(lightboxCaption){lightboxCaption.hidden=true;lightboxCaption.textContent=''}
   };
-  const enlarge=()=>{
-   const item=gallery[active],type=kind(item);
-   lightboxImage.hidden=type!=='image';lightboxVideo.hidden=type!=='video';clearFrame(lightboxInsta);
+  const syncLightbox=()=>{
+   if(!gallery.length)return;
+   const item=gallery[active],type=kind(item),cap=captions[active]||'';
+   stopVideo(lightboxVideo);lightboxImage.hidden=type!=='image';lightboxVideo.hidden=type!=='video';clearFrame(lightboxInsta);
    if(type==='video'){lightboxVideo.src=source(item);lightboxVideo.load()}
    else if(type==='instagram'){lightboxInsta.hidden=false;lightboxInsta.src=instagramUrl(source(item))}
-   else {lightboxImage.src=item;lightboxImage.alt=`${$('.detail-copy h2',modal).textContent} — enlarged`}
+   else {lightboxImage.src=item;lightboxImage.alt=cap||`${$('.detail-copy h2',modal).textContent} — image ${active+1}`}
+   if(lightboxCaption){lightboxCaption.textContent=cap;lightboxCaption.hidden=!cap}
+   if(lightboxCount)lightboxCount.textContent=`${String(active+1).padStart(2,'0')} / ${String(gallery.length).padStart(2,'0')}`;
+   if(lightboxControls)lightboxControls.hidden=gallery.length<2;
+   if(lightboxPrev)lightboxPrev.disabled=gallery.length<2;
+   if(lightboxNext)lightboxNext.disabled=gallery.length<2;
+  };
+  const enlarge=(idx)=>{
+   if(typeof idx==='number'&&idx>=0&&idx<gallery.length){active=idx;render()}
+   syncLightbox();
    lightbox.classList.add('open');lightbox.setAttribute('aria-hidden','false');$('.lightbox-close',lightbox).focus();
   };
-  const close=()=>{closeLightbox();stopVideo(video);clearFrame(insta);modal.classList.remove('open');document.body.classList.remove('modal-open')};
-  const move=step=>{active=(active+step+gallery.length)%gallery.length;render()};
+  const close=()=>{closeLightbox();stopVideo(video);clearFrame(insta);if(detailArticle){detailArticle.hidden=true;detailArticle.innerHTML=''}modal.classList.remove('open','is-article');document.body.classList.remove('modal-open')};
+  const move=step=>{active=(active+step+gallery.length)%gallery.length;render();if(lightbox?.classList.contains('open'))syncLightbox()};
   cards.forEach(card=>{
    const activate=()=>{
     const d=card.dataset;
-    gallery=d.gallery?d.gallery.split('|').filter(Boolean):[d.image].filter(Boolean);active=0;
+    gallery=d.gallery?d.gallery.split('|').filter(Boolean):[d.image].filter(Boolean);captions=[];active=0;
     $('.detail-kicker',modal).textContent=`${d.category||'PROJECT'} / ${d.year||''}`;
     $('.detail-copy h2',modal).textContent=d.title||'Project';
     $('.detail-description',modal).textContent=d.description||'';
-    render();modal.classList.add('open');document.body.classList.add('modal-open');$('.close-detail',modal).focus();
+    const tpl=d.article?document.getElementById(d.article):null;
+    if(tpl&&detailArticle){
+     detailArticle.innerHTML='';detailArticle.appendChild(tpl.content.cloneNode(true));
+     detailArticle.hidden=false;if(detailGallery)detailGallery.hidden=true;if(detailCopy)detailCopy.hidden=true;
+     modal.classList.add('is-article');
+     $$('[data-lightbox-index]',detailArticle).forEach(btn=>{
+      const idx=Number(btn.dataset.lightboxIndex);
+      if(!Number.isNaN(idx))captions[idx]=btn.dataset.caption||$('img',btn)?.alt||'';
+      btn.addEventListener('click',()=>enlarge(idx));
+     });
+    }else{
+     if(detailArticle){detailArticle.hidden=true;detailArticle.innerHTML=''}
+     if(detailGallery)detailGallery.hidden=false;if(detailCopy)detailCopy.hidden=false;
+     modal.classList.remove('is-article');
+     render();
+    }
+    if(panel)panel.scrollTop=0;
+    modal.classList.add('open');document.body.classList.add('modal-open');$('.close-detail',modal).focus();
    };
    card.addEventListener('click',activate);
    card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate()}});
@@ -69,17 +99,23 @@
   };
   if(window.location.hash){requestAnimationFrame(openHashProject)}
   window.addEventListener('hashchange',openHashProject);
-  image?.addEventListener('click',enlarge);image.style.cursor='zoom-in';
-  video?.addEventListener('dblclick',enlarge);
-  insta?.addEventListener('dblclick',enlarge);
+  image?.addEventListener('click',()=>enlarge());image.style.cursor='zoom-in';
+  video?.addEventListener('dblclick',()=>enlarge());
+  insta?.addEventListener('dblclick',()=>enlarge());
   prev?.addEventListener('click',()=>move(-1));next?.addEventListener('click',()=>move(1));
-  $('.detail-enlarge',modal)?.addEventListener('click',enlarge);
+  lightboxPrev?.addEventListener('click',()=>move(-1));lightboxNext?.addEventListener('click',()=>move(1));
+  $('.detail-enlarge',modal)?.addEventListener('click',()=>enlarge());
   $('.close-detail',modal)?.addEventListener('click',close);
   modal.addEventListener('click',e=>{if(e.target===modal)close()});
   $('.lightbox-close',lightbox)?.addEventListener('click',closeLightbox);
   lightbox?.addEventListener('click',e=>{if(e.target===lightbox)closeLightbox()});
   document.addEventListener('keydown',e=>{
-   if(lightbox?.classList.contains('open')){if(e.key==='Escape')closeLightbox();return}
+   if(lightbox?.classList.contains('open')){
+    if(e.key==='Escape')closeLightbox();
+    if(e.key==='ArrowLeft')move(-1);
+    if(e.key==='ArrowRight')move(1);
+    return;
+   }
    if(!modal.classList.contains('open'))return;
    if(e.key==='Escape')close();if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1);
   });
