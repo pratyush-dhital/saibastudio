@@ -832,9 +832,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .ziro-gallery-section{padding-top:clamp(32px,4.5vw,48px)}
 .ziro-photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 24px}
 .ziro-photo-item{display:flex;flex-direction:column;gap:10px;padding:0;border:0;background:transparent;text-align:left;cursor:zoom-in;color:var(--ink)}
-.ziro-photo-frame{display:block;width:100%;aspect-ratio:4/3;overflow:hidden;background:#e6e8e3}
+.ziro-photo-frame{display:block;width:100%;aspect-ratio:1/1;overflow:hidden;background:#e6e8e3}
 .ziro-photo-frame img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform .55s cubic-bezier(.2,.7,.2,1)}
-.ziro-photo-item:last-child .ziro-photo-frame img{object-position:center 38%}
+.ziro-photo-item:nth-child(9) .ziro-photo-frame img{object-position:center 38%}
 .ziro-photo-item:hover .ziro-photo-frame img{transform:scale(1.03)}
 .ziro-photo-meta{display:flex;align-items:baseline;gap:10px;font:11px/1.45 var(--mono);letter-spacing:.06em;color:#36403a;text-transform:uppercase}
 .ziro-photo-meta span:first-child{color:var(--accent)}
