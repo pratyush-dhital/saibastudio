@@ -10,8 +10,20 @@
   $('.carousel-arrow.prev',carousel)?.addEventListener('click',()=>show(current-1));$('.carousel-arrow.next',carousel)?.addEventListener('click',()=>show(current+1));dots.forEach((d,i)=>d.addEventListener('click',()=>show(i)));
   carousel.addEventListener('touchstart',e=>{startX=e.changedTouches[0].clientX},{passive:true});carousel.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>45)show(current+(dx<0?1:-1))},{passive:true});show(0);
  });
- const filters=$$('.filter-btn'),cards=$$('.project-card');
- filters.forEach(btn=>btn.addEventListener('click',()=>{filters.forEach(b=>b.classList.remove('active'));btn.classList.add('active');const f=btn.dataset.filter;cards.forEach(c=>c.classList.toggle('hidden',f!=='all'&&(c.dataset.filter||'').toLowerCase()!==f.toLowerCase()))}));
+ const filters=$$('.filter-btn'),cards=$$('.project-card'),emptyNote=$('.filter-empty');
+ filters.forEach(btn=>btn.addEventListener('click',()=>{
+  filters.forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+  const f=(btn.dataset.filter||'all').trim().toLowerCase();
+  let visible=0;
+  cards.forEach(c=>{
+   const cats=(c.dataset.filter||'').toLowerCase().split('|').map(s=>s.trim());
+   const hide=f!=='all'&&!cats.includes(f);
+   c.classList.toggle('hidden',hide);
+   c.hidden=hide;
+   if(!hide)visible++;
+  });
+  if(emptyNote)emptyNote.hidden=visible>0;
+ }));
  const modal=$('.project-detail');
  if(modal){
   const panel=$('.detail-panel',modal),detailGallery=$('.detail-gallery',modal),detailCopy=$('.detail-copy',modal),detailArticle=$('.detail-article',modal);

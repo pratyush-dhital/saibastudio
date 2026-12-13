@@ -1460,6 +1460,12 @@ body.page-projects main .project-grid > .project-card.featured-wide {
   align-self: stretch !important;
   gap: 0 !important;
 }
+body.page-projects main .project-grid > .project-card.hidden,
+body.page-projects main .project-grid > .project-card[hidden] {
+  display: none !important;
+}
+.filter-empty{margin:36px 0 0;font:12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.filter-empty[hidden]{display:none!important}
 body.page-projects main .project-grid > .project-card::before {
   position: static !important;
   display: grid !important;
