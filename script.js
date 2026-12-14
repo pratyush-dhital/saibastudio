@@ -152,7 +152,7 @@
   });
  }
 
- const form=$('#enquiry-form');if(form)form.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(form),subject=encodeURIComponent('Project enquiry — Saiba Studio'),body=encodeURIComponent(`Name: ${d.get('name')}\nEmail: ${d.get('email')}\nProject type: ${d.get('type')}\n\n${d.get('message')}`);window.location.href=`mailto:contact@saibatudio.in?subject=${subject}&body=${body}`});
+ const form=$('#enquiry-form');if(form)form.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(form),subject=encodeURIComponent('Project enquiry — Saiba Studio'),body=encodeURIComponent(`Name: ${d.get('name')}\nEmail: ${d.get('email')}\nProject type: ${d.get('type')}\n\n${d.get('message')}`);window.location.href=`mailto:contact@saibastudio.in?subject=${subject}&body=${body}`});
 
  const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  const isProjectsPage=document.body.classList.contains('page-projects');

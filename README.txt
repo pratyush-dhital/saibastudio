@@ -23,7 +23,8 @@ The interior feature image is interior-feature.png.
 
 Contact
 -------
-contact@saibatudio.in
+contact@saibastudio.in
++91 8116711721
 Siliguri, West Bengal, India
 
 Notes
@@ -48,7 +49,7 @@ FEATURE UPDATE — INTERACTIVE PORTFOLIO
 - Project detail modal with multi-image gallery, previous/next controls and keyboard navigation.
 - Smooth scroll reveal transitions with reduced-motion support.
 - Responsive layouts and mobile navigation.
-- Enquiry form opens the visitor's email application addressed to contact@saibatudio.in.
+- Enquiry form opens the visitor's email application addressed to contact@saibastudio.in.
 - Rakshit Residence photographs are stored locally in this project.
 
 VERCEL DEPLOYMENT
