@@ -7011,3 +7011,30 @@ body.nav-open {
   object-position: center;
   padding: 20px;
 }
+
+/* About page: Our Story animated brand identity panel */
+.split-image.story-logo-frame {
+  background: #000000;
+  display: grid;
+  place-items: center;
+  padding: clamp(28px, 5vw, 56px);
+  overflow: hidden;
+}
+.saiba-logo-stage {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  background: #000000;
+}
+.saiba-logo-svg {
+  width: 100%;
+  max-width: 540px;
+  height: auto;
+  display: block;
+}
+@media (max-width: 760px) {
+  .split-image.story-logo-frame {
+    padding: 28px 22px;
+  }
+}

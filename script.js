@@ -447,7 +447,7 @@
     });
     // Image panels reveal as they enter view; hovering adds a restrained camera move.
     $$(
-      ".work-image, .project-card .work-image, .split-image, .interior-feature-image",
+      ".work-image, .project-card .work-image, .split-image:not(.story-logo-frame), .interior-feature-image",
     ).forEach((frame) => {
       const img = $("img", frame);
       if (!img) return;
@@ -508,5 +508,112 @@
         { passive: true },
       );
     }
+  }
+
+  // Our Story: Saiba Studio original logo GSAP opening sequence (~3s, plays once on viewport entry).
+  const logoStage = $("[data-logo-animation]");
+  if (logoStage && typeof window.gsap !== "undefined" && !reduceMotion) {
+    const barClipRect = $(".logo-bar-clip-rect", logoStage);
+    const saibaClips = $$(".logo-saiba-clip", logoStage);
+    const saibaGlyphs = $$(".logo-saiba-letter", logoStage);
+    const studioLetters = $$(".logo-studio-letter", logoStage);
+    const allGlyphs = $$(".logo-glyph", logoStage);
+    const sweepBeam = $(".logo-sweep-beam", logoStage);
+    let played = false;
+
+    window.gsap.set(logoStage, { autoAlpha: 0 });
+    window.gsap.set(allGlyphs, { fill: "#e4e2dc" });
+    if (barClipRect) window.gsap.set(barClipRect, { attr: { height: 0 } });
+    saibaClips.forEach((rect) =>
+      window.gsap.set(rect, {
+        attr: { y: Number(rect.dataset.bottomY), height: 0 },
+      }),
+    );
+    window.gsap.set(saibaGlyphs, { y: 8 });
+    studioLetters.forEach((el) =>
+      window.gsap.set(el, {
+        opacity: 0,
+        x: Number(el.dataset.offsetX || 0),
+      }),
+    );
+    if (sweepBeam) window.gsap.set(sweepBeam, { attr: { x: -280 } });
+
+    const playLogoSequence = () => {
+      if (played) return;
+      played = true;
+      const tl = window.gsap.timeline();
+      tl.to(logoStage, { autoAlpha: 1, duration: 0.45, ease: "power2.out" }, 0)
+        .to(
+          barClipRect,
+          {
+            attr: { height: Number(barClipRect?.dataset.fullHeight || 275.25) },
+            duration: 0.7,
+            ease: "power3.inOut",
+          },
+          0.32,
+        )
+        .to(
+          saibaClips,
+          {
+            attr: {
+              y: (_, el) => Number(el.dataset.fullY),
+              height: (_, el) => Number(el.dataset.fullHeight),
+            },
+            duration: 0.6,
+            stagger: 0.11,
+            ease: "power3.out",
+          },
+          0.85,
+        )
+        .to(
+          saibaGlyphs,
+          {
+            y: 0,
+            duration: 0.6,
+            stagger: 0.11,
+            ease: "power3.out",
+          },
+          0.85,
+        )
+        .to(
+          studioLetters,
+          {
+            opacity: 1,
+            x: 0,
+            duration: 0.86,
+            ease: "power3.out",
+          },
+          1.62,
+        )
+        .to(
+          sweepBeam,
+          {
+            attr: { x: 860 },
+            duration: 0.72,
+            ease: "power2.inOut",
+          },
+          2.26,
+        )
+        .to(
+          allGlyphs,
+          {
+            fill: "#ffffff",
+            duration: 0.45,
+            ease: "power1.out",
+          },
+          2.55,
+        );
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          playLogoSequence();
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.3 },
+    );
+    observer.observe(logoStage.closest(".story-logo-frame") || logoStage);
   }
 })();
