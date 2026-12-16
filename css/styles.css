@@ -4188,7 +4188,6 @@ body.page-projects {
   background: #fff;
   color: var(--ink);
 }
-body.page-projects .announcement,
 body.page-projects .site-header {
   background: #fff;
 }
@@ -5288,7 +5287,6 @@ body.page-projects .project-card .project-summary {
   background: #fff;
   color: #202923;
 }
-.page-projects .announcement,
 .page-projects .site-header {
   background: #fff;
 }
