@@ -510,18 +510,16 @@
     }
   }
 
-  // Our Story: Saiba Studio original logo GSAP opening sequence (~3s, plays once on viewport entry).
-  const logoStage = $("[data-logo-animation]");
-  if (logoStage && typeof window.gsap !== "undefined" && !reduceMotion) {
-    const barClipRect = $(".logo-bar-clip-rect", logoStage);
-    const saibaClips = $$(".logo-saiba-clip", logoStage);
-    const saibaGlyphs = $$(".logo-saiba-letter", logoStage);
-    const studioLetters = $$(".logo-studio-letter", logoStage);
-    const allGlyphs = $$(".logo-glyph", logoStage);
-    const sweepBeam = $(".logo-sweep-beam", logoStage);
-    let played = false;
+  // Shared GSAP timeline for the Saiba Studio logo reveal (~3s).
+  const buildLogoTimeline = (stage) => {
+    const barClipRect = $(".logo-bar-clip-rect", stage);
+    const saibaClips = $$(".logo-saiba-clip", stage);
+    const saibaGlyphs = $$(".logo-saiba-letter", stage);
+    const studioLetters = $$(".logo-studio-letter", stage);
+    const allGlyphs = $$(".logo-glyph", stage);
+    const sweepBeam = $(".logo-sweep-beam", stage);
 
-    window.gsap.set(logoStage, { autoAlpha: 0 });
+    window.gsap.set(stage, { autoAlpha: 0 });
     window.gsap.set(allGlyphs, { fill: "#e4e2dc" });
     if (barClipRect) window.gsap.set(barClipRect, { attr: { height: 0 } });
     saibaClips.forEach((rect) =>
@@ -538,82 +536,163 @@
     );
     if (sweepBeam) window.gsap.set(sweepBeam, { attr: { x: -280 } });
 
-    const playLogoSequence = () => {
-      if (played) return;
-      played = true;
-      const tl = window.gsap.timeline();
-      tl.to(logoStage, { autoAlpha: 1, duration: 0.45, ease: "power2.out" }, 0)
-        .to(
-          barClipRect,
-          {
-            attr: { height: Number(barClipRect?.dataset.fullHeight || 275.25) },
-            duration: 0.7,
-            ease: "power3.inOut",
+    const tl = window.gsap.timeline({ paused: true });
+    tl.to(stage, { autoAlpha: 1, duration: 0.45, ease: "power2.out" }, 0)
+      .to(
+        barClipRect,
+        {
+          attr: { height: Number(barClipRect?.dataset.fullHeight || 275.25) },
+          duration: 0.7,
+          ease: "power3.inOut",
+        },
+        0.32,
+      )
+      .to(
+        saibaClips,
+        {
+          attr: {
+            y: (_, el) => Number(el.dataset.fullY),
+            height: (_, el) => Number(el.dataset.fullHeight),
           },
-          0.32,
-        )
-        .to(
-          saibaClips,
-          {
-            attr: {
-              y: (_, el) => Number(el.dataset.fullY),
-              height: (_, el) => Number(el.dataset.fullHeight),
-            },
-            duration: 0.6,
-            stagger: 0.11,
-            ease: "power3.out",
-          },
-          0.85,
-        )
-        .to(
-          saibaGlyphs,
-          {
-            y: 0,
-            duration: 0.6,
-            stagger: 0.11,
-            ease: "power3.out",
-          },
-          0.85,
-        )
-        .to(
-          studioLetters,
-          {
-            opacity: 1,
-            x: 0,
-            duration: 0.86,
-            ease: "power3.out",
-          },
-          1.62,
-        )
-        .to(
-          sweepBeam,
-          {
-            attr: { x: 860 },
-            duration: 0.72,
-            ease: "power2.inOut",
-          },
-          2.26,
-        )
-        .to(
-          allGlyphs,
-          {
-            fill: "#ffffff",
-            duration: 0.45,
-            ease: "power1.out",
-          },
-          2.55,
-        );
+          duration: 0.6,
+          stagger: 0.11,
+          ease: "power3.out",
+        },
+        0.85,
+      )
+      .to(
+        saibaGlyphs,
+        {
+          y: 0,
+          duration: 0.6,
+          stagger: 0.11,
+          ease: "power3.out",
+        },
+        0.85,
+      )
+      .to(
+        studioLetters,
+        {
+          opacity: 1,
+          x: 0,
+          duration: 0.86,
+          ease: "power3.out",
+        },
+        1.62,
+      )
+      .to(
+        sweepBeam,
+        {
+          attr: { x: 860 },
+          duration: 0.72,
+          ease: "power2.inOut",
+        },
+        2.26,
+      )
+      .to(
+        allGlyphs,
+        {
+          fill: "#ffffff",
+          duration: 0.45,
+          ease: "power1.out",
+        },
+        2.55,
+      );
+
+    return tl;
+  };
+
+  // Home page: Opening logo animation curtain that transitions into the home page.
+  const introCurtain = $("[data-site-intro]");
+  if (introCurtain) {
+    const dismissCurtain = () => {
+      document.body.classList.remove("intro-active");
+      introCurtain.hidden = true;
+      introCurtain.style.display = "none";
     };
 
+    const introStage = $("[data-logo-animation]", introCurtain);
+    if (
+      reduceMotion ||
+      typeof window.gsap === "undefined" ||
+      !introStage
+    ) {
+      dismissCurtain();
+    } else {
+      const skipBtn = $("[data-intro-skip]", introCurtain);
+      const mainEl = $("main");
+      const tl = buildLogoTimeline(introStage);
+      let skipped = false;
+
+      tl.to(
+        introStage,
+        { autoAlpha: 0, scale: 0.985, duration: 0.42, ease: "power2.inOut" },
+        3.3,
+      );
+      if (skipBtn) {
+        tl.to(skipBtn, { autoAlpha: 0, duration: 0.25 }, 3.25);
+      }
+      tl.to(
+        introCurtain,
+        {
+          yPercent: -100,
+          duration: 0.85,
+          ease: "power3.inOut",
+          onComplete: dismissCurtain,
+        },
+        3.42,
+      );
+      if (mainEl) {
+        tl.fromTo(
+          mainEl,
+          { y: 18 },
+          { y: 0, duration: 0.8, ease: "power3.out", clearProps: "transform" },
+          3.55,
+        );
+      }
+
+      const skipIntro = () => {
+        if (skipped) return;
+        skipped = true;
+        tl.kill();
+        window.gsap.to(introCurtain, {
+          yPercent: -100,
+          duration: 0.48,
+          ease: "power3.inOut",
+          onComplete: dismissCurtain,
+        });
+      };
+
+      skipBtn?.addEventListener("click", skipIntro);
+      window.addEventListener(
+        "keydown",
+        (e) => {
+          if (e.key === "Escape") skipIntro();
+        },
+        { once: true },
+      );
+
+      tl.play();
+    }
+  }
+
+  // Our Story: Saiba Studio original logo GSAP opening sequence (~3s, plays once on viewport entry).
+  const storyLogoStage = $(".story-logo-frame [data-logo-animation]");
+  if (storyLogoStage && typeof window.gsap !== "undefined" && !reduceMotion) {
+    const tl = buildLogoTimeline(storyLogoStage);
+    let played = false;
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          playLogoSequence();
+        if (!played && entries.some((entry) => entry.isIntersecting)) {
+          played = true;
+          tl.play();
           observer.disconnect();
         }
       },
       { threshold: 0.3 },
     );
-    observer.observe(logoStage.closest(".story-logo-frame") || logoStage);
+    observer.observe(
+      storyLogoStage.closest(".story-logo-frame") || storyLogoStage,
+    );
   }
 })();

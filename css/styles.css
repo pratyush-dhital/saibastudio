@@ -7038,3 +7038,52 @@ body.nav-open {
     padding: 28px 22px;
   }
 }
+
+/* Home page: Full-screen Saiba Studio opening curtain */
+body.intro-active {
+  overflow: hidden;
+}
+.site-intro-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #000000;
+  display: grid;
+  place-items: center;
+  padding: clamp(28px, 6vw, 72px);
+}
+.site-intro-curtain .saiba-logo-stage {
+  opacity: 0;
+  visibility: hidden;
+}
+.site-intro-curtain .saiba-logo-svg {
+  max-width: min(620px, 84vw);
+}
+.intro-skip {
+  position: absolute;
+  right: clamp(20px, 4vw, 44px);
+  bottom: clamp(18px, 3.5vw, 36px);
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: rgba(255, 255, 255, 0.6);
+  padding: 8px 13px;
+  font: 10px var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+}
+.intro-skip:hover,
+.intro-skip:focus-visible {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.72);
+  outline: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  body.intro-active {
+    overflow: auto;
+  }
+  .site-intro-curtain {
+    display: none;
+  }
+}
