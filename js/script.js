@@ -313,8 +313,8 @@
   // Homepage project imagery: route featured images to the matching project detail entry.
   if (!document.body.classList.contains("page-projects")) {
     const homeProjectLinks = [
-      [".atlas-visual img", "projects.html#mukkang-project"],
-      [".interior-feature-image img", "projects.html#rakshit-residence"],
+      [".atlas-visual img", "/projects#mukkang-project"],
+      [".interior-feature-image img", "/projects#rakshit-residence"],
     ];
     homeProjectLinks.forEach(([selector, url]) => {
       const img = $(selector);
